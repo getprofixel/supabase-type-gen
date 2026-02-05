@@ -1,0 +1,58 @@
+{
+  "name": "supabase-type-gen",
+  "version": "1.0.0",
+  "description": "Fast Supabase TypeScript type generation. Direct Postgres connection — no CLI dependency, no hanging, 2 seconds.",
+  "keywords": [
+    "supabase",
+    "typescript",
+    "types",
+    "codegen",
+    "postgres",
+    "type-generation",
+    "database"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/getprofixel/supabase-type-gen.git"
+  },
+  "bugs": {
+    "url": "https://github.com/getprofixel/supabase-type-gen/issues"
+  },
+  "homepage": "https://github.com/getprofixel/supabase-type-gen#readme",
+  "bin": {
+    "supabase-type-gen": "./dist/cli.js"
+  },
+  "main": "./dist/generator.js",
+  "types": "./dist/generator.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/generator.d.ts",
+      "default": "./dist/generator.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build",
+    "lint": "tsc --noEmit",
+    "test": "node --test dist/test.js"
+  },
+  "dependencies": {
+    "pg": "^8.13.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.11.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
